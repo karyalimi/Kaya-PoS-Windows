@@ -1,0 +1,181 @@
+================================================================
+  KAYA POS v1.2.0  —  Aplikasi Kasir (Point of Sale) Sederhana
+================================================================
+
+Terima kasih telah menggunakan Kaya PoS. Aplikasi ini portable:
+tinggal diekstrak dan dijalankan, tanpa instalasi.
+
+
+------------------------------------------------------------
+1. ISI PAKET
+------------------------------------------------------------
+  Kaya PoS.exe            -> program utama
+  Kaya PoS.exe.config     -> konfigurasi versi .NET
+  System.Data.SQLite.dll  -> pustaka basis data
+  x86\SQLite.Interop.dll  -> komponen SQLite (Windows 32-bit)
+  x64\SQLite.Interop.dll  -> komponen SQLite (Windows 64-bit)
+  CARA-PAKAI.txt          -> file panduan ini
+  Contoh-Impor-Produk.xlsx-> contoh format impor produk (Excel)
+  Images\                 -> folder gambar (dibuat otomatis)
+
+  Setelah pertama kali dijalankan, akan muncul juga:
+  KayaPos.db              -> basis data (semua data tersimpan di sini)
+
+
+------------------------------------------------------------
+2. PERSYARATAN SISTEM
+------------------------------------------------------------
+  - Windows 7 SP1, 8, 8.1, 10, atau 11 (32/64-bit)
+  - Microsoft .NET Framework 4.0 atau lebih baru (4.x mana pun)
+
+  Kebanyakan komputer Windows sudah memilikinya. Jika saat
+  menjalankan muncul pesan meminta ".NET Framework", silakan
+  unduh dan pasang .NET Framework 4.8 (Offline Installer)
+  dari situs resmi Microsoft:
+  https://dotnet.microsoft.com/download/dotnet-framework/net48
+
+
+------------------------------------------------------------
+3. CARA MENJALANKAN
+------------------------------------------------------------
+  1) EKSTRAK SELURUH ISI ZIP ke satu folder, misalnya:
+        D:\KayaPoS
+     PENTING: jangan diletakkan di C:\Program Files karena
+     aplikasi perlu menyimpan basis data & gambar di folder
+     yang sama (folder Program Files terkunci tulisannya).
+  2) Dobel-klik "Kaya PoS.exe".
+  3) Saat pertama dijalankan, muncul WIZARD PENGATURAN AWAL:
+     - Langkah 1: unggah logo toko (opsional)
+     - Langkah 2: isi nama toko (wajib), telepon & alamat
+       (opsional), lalu klik "Mulai Gunakan".
+  4) Aplikasi kasir terbuka. Selamat berjualan!
+
+
+------------------------------------------------------------
+4. PANDUAN SINGKAT PENGGUNAAN
+------------------------------------------------------------
+  KASIR (layar utama)
+  - Klik kartu produk untuk memasukkan ke keranjang (klik
+    lagi untuk menambah jumlah; atur jumlah dengan tombol
+    - dan + di keranjang).
+  - Kotak pencarian mencari berdasarkan NAMA maupun KODE
+    produk. Ketik lalu tekan Enter untuk menambah cepat.
+  - SCANNER BARCODE: arahkan kursor ke kotak pencarian
+    (klik sekali), lalu tembak barcode. Aplikasi otomatis
+    mendeteksi tembakan scanner (input cepat + Enter) dan
+    langsung memasukkan produk ke keranjang, siap untuk
+    tembakan berikutnya. Kode produk diisi di menu Produk.
+  - LAYAR PENUH: klik tombol "Layar Penuh" di kanan atas
+    (atau tekan F11). Menu drawer sisi kiri disembunyikan
+    agar area jualan lebih luas; tekan Esc/F11 untuk keluar.
+  - Isi diskon (Rp) bila perlu, aktifkan PPN 11% bila
+    toko Anda mengenakan pajak.
+  - Klik "BAYAR" (atau tekan F2), pilih metode pembayaran
+    (Tunai / Transfer / QRIS / Debit-Kredit). Untuk Tunai,
+    masukkan uang diterima dan kembalian dihitung otomatis
+    (ada tombol cepat 20rb/50rb/100rb/uang pas).
+  - Struk tampil di layar, siap dicetak atau ditutup.
+
+  PRODUK (menu Produk)
+  - Tab Kategori: kelola kategori produk.
+  - Tab Produk: tambah/edit produk (kategori, gambar dengan
+    pratinjau sebelum disimpan, nama, KODE/BARCODE opsional,
+    HARGA JUAL, HARGA MODAL opsional, dan pilihan TANPA STOK
+    atau DENGAN STOK + jumlahnya).
+  - KODE/BARCODE boleh dikosongkan; jika diisi, kode harus
+    unik antar produk dan dipakai untuk pencarian + scanner
+    di halaman kasir. Bisa diketik manual atau tembak scanner
+    langsung ke kolom kode.
+  - HARGA MODAL dipakai untuk menghitung KEUNTUNGAN pada
+    laporan penjualan. Kosongkan bila tidak ingin dihitung.
+  - Gambar produk tersalin otomatis ke folder Images.
+
+  IMPOR PRODUK DARI EXCEL (tombol "Impor Excel")
+  - Isi daftar produk di Excel lalu masukkan sekali jalan:
+    klik "Impor Excel" -> "Simpan Contoh Excel" untuk file
+    acuan, isi sheet Data, simpan, lalu "Pilih File Excel".
+  - Kolom wajib hanya NAMA PRODUK & HARGA JUAL; KATEGORI,
+    KODE, HARGA MODAL, STOK, dan GAMBAR opsional.
+  - Kategori baru dibuat otomatis bila belum ada.
+  - GAMBAR opsional: tulis nama file gambar yang berada di
+    folder yang sama dengan file Excel (cth: kopi.jpg) atau
+    path lengkap. File tidak ketemu -> produk tetap masuk
+    tanpa gambar.
+  - Harga fleksibel: 15000, 15.000, atau 15,000 sama saja.
+  - Sebelum impor, tampil PRATINJAU per baris: yang baru,
+    yang diperbarui (nama sama), dan baris bermasalah.
+  - Produk dengan nama sama akan DIPERBARUI, tidak ganda.
+
+  RIWAYAT
+  - Daftar transaksi per periode: Hari Ini, 7 Hari, 30 Hari,
+    atau KUSTOM (pilih rentang tanggal sendiri).
+  - EKSPOR: tombol "Ekspor Excel" menyimpan daftar transaksi
+    yang tampil menjadi berkas .xlsx, tombol "Ekspor PDF"
+    menjadi berkas PDF siap cetak. Isi ekspor mengikuti
+    filter periode & pencarian yang sedang aktif.
+  - Ekspor juga menyertakan REKAP PRODUK: modal, jual, dan
+    keuntungan masing-masing produk (transaksi lunas) serta
+    baris TOTAL keuntungan. Pada PDF rekap ada di halaman
+    tersendiri; pada Excel di tabel kedua di sheet yang
+    sama. Keuntungan per produk dihitung sebelum diskon;
+    total diskon & keuntungan bersih dicantumkan.
+  - Tombol "Lihat Struk" membuka pratinjau struk transaksi
+    yang dipilih dan bisa langsung dicetak.
+  - Klik dua kali transaksi untuk melihat detail, mencetak
+    ulang struk, atau membatalkan transaksi (stok otomatis
+    dikembalikan).
+
+  LAPORAN
+  - Kartu ringkasan: Omzet, KEUNTUNGAN (dari harga modal),
+    jumlah transaksi, item terjual, dan rata-rata per
+    transaksi.
+  - Filter: Hari Ini, 7 Hari, Bulan Ini, 30 Hari, atau
+    KUSTOM (rentang tanggal bebas). Grafik mengikuti
+    periode: per jam untuk Hari Ini, per hari untuk periode
+    pendek, per pekan untuk rentang panjang.
+
+  INFO TOKO
+  - Ubah nama/telepon/alamat/logo/catatan kaki struk.
+
+
+------------------------------------------------------------
+5. PENYIMPANAN DATA & CADANGAN
+------------------------------------------------------------
+  - Semua data (toko, kategori, produk, transaksi) tersimpan
+    di berkas  KayaPos.db  di samping aplikasi (SQLite).
+  - Semua gambar tersimpan di folder  Images\  di samping
+    aplikasi.
+  - CADANGAN: cukup salin folder aplikasi (minimal berkas
+    KayaPos.db + folder Images) ke tempat aman, misal flash
+    disk atau Google Drive, secara berkala.
+
+
+------------------------------------------------------------
+6. TIPS PRINTER & STRUK
+------------------------------------------------------------
+  - Pilihan "OTOMATIS" pada dialog struk mengikuti ukuran
+    kertas printer default Windows: printer thermal 58/80mm
+    dan printer tinta/laser (A4) terdeteksi sendiri.
+  - Bila ingin selalu pakai ukuran tertentu, pilih 58 mm,
+    80 mm, atau A4 — pilihan itu diingat untuk selanjutnya.
+  - Pratinjau di layar dan hasil cetak selalu menyesuaikan
+    ukuran kertas yang dipilih.
+  - Pastikan printer sudah terpasang dan dijadikan default
+    bila ingin cetak cepat.
+
+
+------------------------------------------------------------
+7. LIS PENYELESAIAN MASALAH
+------------------------------------------------------------
+  - Aplikasi tidak bisa dibuka / minta .NET Framework ->
+    pasang .NET Framework 4.8 (lihat bagian 2).
+  - Tidak bisa menyimpan data / muncul galat basis data ->
+    pastikan folder aplikasi bisa ditulis (jangan di
+    C:\Program Files), jalankan dari folder biasa.
+  - Gambar produk tidak muncul -> pastikan file gambar
+    berformat JPG/PNG/BMP/GIF dan tidak sedang dibuka
+    aplikasi lain.
+  - Ada masalah lain -> lihat berkas error.log di folder
+    aplikasi, berisi catatan teknis kejadian galat.
+
+  Versi: 1.2.0  |  Dibangun dengan C# (WinForms) + SQLite
